@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Marquez — Portfolio</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAADSElEQVR4nO2aX0hTURzHf9Nt6vyXaVaLkvybpqmpSJYzNB9KSBwlNCMLezDKmPkQIfSQUS0Hgg+9NQUtbUVqhSMrJ0RlGdKDhKC5MefUEYFszn/bbg9nXabMbd4rnCbn8/Q7d+fc+/3s3Hs27r0cgUAAvowf7gBsIQK44To3+g3luHJslEKhEhVbawYQtNz/yZrTxOdngAjghgjghgjghgjghgjghgjghgjghgjghgjghgjgxsVdifV4P3nWz5+D6osilW7cRH9UIom90ZjN4QAAUBQ01w/3tI6vGQIALY0jbU0/1+y2Tp5dIomlmwat+Xxer/epNmEGTlfGOadvuvkdpXfR80Icl7fqiKHh/BPiGDZHZysgrkqQ3s9ypLdT8rqhN+0T63WO3BmUf3KP85ZTFfsDAv3ZBGAlUF6ddK0hE9WUnZLVDqk6Ne6HlFUl0DXHj1NaGc8mALARkNQkV99OR7XdRt2r+dr3XLte56VFm8W0AgCpOVHxB7ehjXnFwl17gwHgj3GRcQyGAhXXUy7fSkO1zUrdvTr4oUvnpr912a56pkU1PQnif8Xrtl/MYgBjgeIzjivPumK/U/1l4NWkxyHdijGKAgAoKtsXFsGPSQzLPBYNAEsLNlWHhxPPDRtYRl2ikI187NV703NKa/7WP51btJsf4F8iiUUnDwD0vdCa5pYZB2C7Cp2rOZB4KMLLzl2KMVSUXoqn57C7xfWa6yUMBRYtVlSEhvPlyuNJGdu9GTU0MKOfMAFAtFAQKOACwI9PRs3oHLMMCIYCDVcGf88soDokjCfvLEg+HOlxFEVBl2LV9/3y8RizADQMBaY0JqlYbTRYUDM4jNfYIUrJ8uzwVqmxmB2zN6u3fH5nYBaAhvk1YNCaa8XqWb3DQRDKe9hRkJoT5X6UxWylfy56WsftNopxAASri3haNy8V90/r5lFTEMKVPRWl5e5wP6q5frhQqCwUKjsfjbI5OoLtKjSrt9SK1QatGTWDgrmyJ/npRzw4bCKb8G/UaLBIxWq9xuEQKOA+aBdlHI1mv2dv4Di/K4EeAPrEU8qt85yYCOCGCOCGCOCGCOCGCOCGCODG5wVc3BfyoZcvYQvMAIe8/I0Znxf4CyWp+2+jzpNHAAAAAElFTkSuQmCC">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #c8f060;
+    --accent2: #60c8f0;
+    --text: #f0ede8;
+    --muted: #555;
+    --mid: #888;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--mid);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    position: relative;
+  }
+
+  .hero-inner {
+    padding: 80px 0;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(56px, 10vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+
+  h1 .name-last {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    color: var(--mid);
+    margin-top: 28px;
+    margin-bottom: 48px;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: #d4f570;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--mid);
+    background: var(--surface);
+  }
+
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    background: var(--surface);
+  }
+
+  .ticker {
+    display: flex;
+    gap: 64px;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .ticker-item span {
+    color: var(--accent);
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  section {
+    padding: 100px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .skill-card {
+    background: var(--bg);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .skill-card:hover {
+    background: var(--surface);
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.3s;
+  }
+
+  .skill-card:hover::before {
+    height: 100%;
+  }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .skill-card p {
+    color: var(--mid);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--mid);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tag.accent {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .exp-list {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .exp-item:hover .exp-company {
+    color: var(--accent);
+  }
+
+  .exp-meta {
+    padding-top: 4px;
+  }
+
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 6px;
+    transition: color 0.2s;
+  }
+
+  .exp-period {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-status {
+    display: inline-block;
+    font-size: 10px;
+    padding: 3px 8px;
+    background: rgba(200, 240, 96, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(200, 240, 96, 0.3);
+    border-radius: 2px;
+    margin-top: 8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .exp-role {
+    color: var(--mid);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .exp-desc {
+    color: var(--mid);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .stack-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 48px;
+  }
+
+  .stack-item {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--mid);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .stack-item:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(96, 200, 240, 0.05);
+  }
+
+  .stack-item.primary {
+    border-color: rgba(200, 240, 96, 0.4);
+    color: var(--accent);
+    background: rgba(200, 240, 96, 0.05);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .contact-card {
+    background: var(--bg);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+
+  .contact-card:hover {
+    background: var(--surface);
+  }
+
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value:hover {
+    color: var(--accent);
+  }
+
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .container { padding: 0 20px; }
+    .exp-item { grid-template-columns: 1fr; gap: 16px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-logo">KM /</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#exp">Experiencia</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-tag">Disponible para proyectos</div>
+      <h1>
+        Kevin
+        <span class="name-last">Marquez</span>
+      </h1>
+      <p class="hero-desc">
+        Desarrollador autodidacta desde los 13 años, hoy con 18. Apasionado por la tecnología, los negocios y aprender constantemente cosas nuevas.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Hablemos →</a>
+        <a href="#exp" class="btn btn-outline">Ver experiencia</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item"><span>●</span> Angular</span>
+    <span class="ticker-item"><span>●</span> Node.js</span>
+    <span class="ticker-item"><span>●</span> TypeScript</span>
+    <span class="ticker-item"><span>●</span> MongoDB</span>
+    <span class="ticker-item"><span>●</span> Automatizaciones N8N</span>
+    <span class="ticker-item"><span>●</span> Meta Ads</span>
+    <span class="ticker-item"><span>●</span> Google Ads</span>
+    <span class="ticker-item"><span>●</span> SASS</span>
+    <span class="ticker-item"><span>●</span> Express</span>
+    <span class="ticker-item"><span>●</span> MySQL</span>
+
+    <span class="ticker-item"><span>●</span> Angular</span>
+    <span class="ticker-item"><span>●</span> Node.js</span>
+    <span class="ticker-item"><span>●</span> TypeScript</span>
+    <span class="ticker-item"><span>●</span> MongoDB</span>
+    <span class="ticker-item"><span>●</span> Automatizaciones N8N</span>
+    <span class="ticker-item"><span>●</span> Meta Ads</span>
+    <span class="ticker-item"><span>●</span> Google Ads</span>
+    <span class="ticker-item"><span>●</span> SASS</span>
+    <span class="ticker-item"><span>●</span> Express</span>
+    <span class="ticker-item"><span>●</span> MySQL</span>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Lo que hago</div>
+    <h2>Áreas de<br>especialización</h2>
+
+    <div class="skills-grid fade-in">
+      <div class="skill-card">
+        <div class="skill-icon">⬡</div>
+        <h3>Desarrollo Web</h3>
+        <p>Sitios web modernos, desde landing pages hasta aplicaciones complejas. Enfoque en performance, escalabilidad y experiencia de usuario.</p>
+        <div class="tags">
+          <span class="tag accent">Angular</span>
+          <span class="tag accent">React</span>
+          <span class="tag accent">TypeScript</span>
+          <span class="tag">SASS</span>
+          <span class="tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◈</div>
+        <h3>Backend & APIs</h3>
+        <p>Arquitecturas REST robustas, manejo de bases de datos relacionales y no relacionales, autenticación y lógica de negocio sólida.</p>
+        <div class="tags">
+          <span class="tag accent">Node.js</span>
+          <span class="tag accent">Express</span>
+          <span class="tag accent">MongoDB</span>
+          <span class="tag accent">MySQL</span>
+          <span class="tag">Python</span>
+          <span class="tag">LUA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⟡</div>
+        <h3>Automatizaciones IA</h3>
+        <p>Flujos inteligentes con herramientas de IA para automatizar procesos, atención al cliente y marketing digital. Stack moderno y sin código.</p>
+        <div class="tags">
+          <span class="tag accent">N8N</span>
+          <span class="tag accent">Chatwoot</span>
+          <span class="tag accent">Supabase</span>
+          <span class="tag">VPS & Docker</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◎</div>
+        <h3>Marketing Digital</h3>
+        <p>Gestión de campañas pagas, estrategia de contenido y manejo de redes sociales. Experiencia real en sectores de entretenimiento y servicios.</p>
+        <div class="tags">
+          <span class="tag accent">Meta Ads</span>
+          <span class="tag accent">Google Ads</span>
+          <span class="tag accent">Google Analytics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⟡</div>
+        <h3>Diseño Gráfico</h3>
+        <p>Creación de identidad visual, diseño para medios digitales y piezas editoriales. Enfoque creativo en branding y comunicación visual estratégica.</p>
+        <div class="tags">
+          <span class="tag accent">Photoshop</span>
+          <span class="tag accent">Illustrator</span>
+          <span class="tag accent">Figma</span>
+          <span class="tag">Sketch</span>
+          <span class="tag">Canva</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⬡</div>
+        <h3>Project Management</h3>
+        <p>Gestión integral de proyectos bajo metodologías ágiles. Coordinación de equipos, cumplimiento de plazos y optimización de recursos para maximizar el ROI.</p>
+        <div class="tags">
+          <span class="tag accent">Jira</span>
+          <span class="tag accent">Trello</span>
+          <span class="tag accent">Notion</span>
+          <span class="tag">Scrum</span>
+          <span class="tag">Asana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="container">
+    <div class="section-label">Recorrido Principal</div>
+    <h2>Experiencia<br>profesional</h2>
+
+    <div class="exp-list">
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-company">Method</div>
+          <!-- <div class="exp-period">Actual</div> -->
+          <div class="exp-period">Junín, Buenos Aires</div>
+          <div class="exp-status">● Activo</div>
+        </div>
+        <div>
+          <div class="exp-role">Desarrollador Web</div>
+          <p class="exp-desc">Desarrollo de proyectos web para clientes de la empresa. Participación en múltiples iniciativas simultáneas abarcando desde interfaces frontend hasta integraciones backend, trabajando con distintos sectores e industrias.</p>
+          <div class="tags">
+            <span class="tag">Frontend</span>
+            <span class="tag">Backend</span>
+            <span class="tag">Project Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-company">Teatro San Carlos</div>
+          <div class="exp-period">Junín, Buenos Aires</div>
+          <div class="exp-status">● Activo</div>
+        </div>
+        <div>
+          <div class="exp-role">Marketing Digital</div>
+          <p class="exp-desc">Gestión integral del marketing del teatro. Creación y manejo de campañas en Meta Ads y Google Ads, estrategia de contenido para redes sociales, con foco en incrementar la presencia online y venta de entradas.</p>
+          <div class="tags">
+            <span class="tag">Meta Ads</span>
+            <span class="tag">Google Ads</span>
+            <span class="tag">Community Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-company">Naldo</div>
+          <!-- <div class="exp-period">Actual</div> -->
+          <div class="exp-period">Junín, Buenos Aires</div>
+          <!-- <div class="exp-status">● Activo</div> -->
+        </div>
+        <div>
+          <div class="exp-role">Desarrollador Web</div>
+          <p class="exp-desc">Participación en el equipo de sistemas, desarrollo y mantenimiento de herramientas internas y módulos del ecommerce.</p>
+          <div class="tags">
+            <span class="tag">Frontend</span>
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Project Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-company">Heineken Argentina</div>
+          <!-- <div class="exp-period">Actual</div> -->
+          <div class="exp-period">Ciudad Autónoma de Buenos Aires</div>
+          <!-- <div class="exp-status">● Activo</div> -->
+        </div>
+        <div>
+          <div class="exp-role">Desarrollador Web</div>
+          <p class="exp-desc">Desarrollo y mantenimiento de sistemas internos orientados a la optimización de procesos y soporte a equipos de producción y logística</p>
+          <div class="tags">
+            <span class="tag">Frontend</span>
+            <span class="tag">Backend</span>
+            <span class="tag">Project Management</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="container">
+    <div class="section-label">Algunas de mis herramientas</div>
+    <h2>Stack<br>tecnológico</h2>
+
+    <div class="stack-grid fade-in">
+      <span class="stack-item primary">Angular</span>
+      <span class="stack-item primary">React</span>
+      <span class="stack-item primary">TypeScript</span>
+      <span class="stack-item primary">SASS / CSS</span>
+      <span class="stack-item primary">Node.js</span>
+      <span class="stack-item primary">Express</span>
+      <span class="stack-item primary">MongoDB</span>
+      <span class="stack-item primary">MySQL</span>
+      <span class="stack-item primary">Python</span>
+      <span class="stack-item primary">LUA</span>
+      <span class="stack-item primary">N8N</span>
+      <span class="stack-item primary">Chatwoot</span>
+      <span class="stack-item primary">Supabase</span>
+      <span class="stack-item">VPS & Docker</span>
+      <span class="stack-item">Git</span>
+      <span class="stack-item">Meta Ads</span>
+      <span class="stack-item">Google Ads</span>
+      <span class="stack-item">Bootstrap</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Hablemos</div>
+    <h2>¿Tenés un proyecto<br>en mente?</h2>
+
+<div class="contact-grid fade-in">
+  <div class="contact-card">
+    <span class="contact-label">Email</span>
+    <a href="mailto:kevinvalmarquez@gmail.com" class="contact-value">kevinvalmarquez<br>@gmail.com</a>
+  </div>
+  <div class="contact-card">
+    <span class="contact-label">Teléfono / WhatsApp</span>
+    <a href="https://wa.me/542364281212" class="contact-value" target="_blank">+54 2364 281212</a>
+  </div>
+  <div class="contact-card">
+    <span class="contact-label">GitHub</span>
+    <a href="https://github.com/kevinmarquezz" class="contact-value" target="_blank">@kevinmarquezz</a>
+  </div>
+  <div class="contact-card">
+    <span class="contact-label">Instagram</span>
+    <a href="https://instagram.com/kevinnmarquez_" class="contact-value" target="_blank">@kevinnmarquez_</a>
+  </div>
+</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;width:100%;">
+    <span>© 2026 Kevin Marquez</span>
+    <span style="color:var(--muted)">Desarrollador — Junín, Buenos Aires, Argentina</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
